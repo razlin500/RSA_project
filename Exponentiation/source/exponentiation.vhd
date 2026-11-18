@@ -87,6 +87,7 @@ begin
 
     mult_start <= '1' when state_nxt = S_START else '0';
     e_nxt     <= shift_right(e_r, 1);
+    state <= state_nxt;
 
     ready_in  <= '1' when state_nxt = S_IDLE else '0';
     valid_out <= '1' when state_nxt = S_DONE else '0';
@@ -95,7 +96,6 @@ begin
     process(clk)
     begin
         if rising_edge(clk) then
-            state <= state_nxt;
             if reset_n = '0' then
                 state_nxt <= S_IDLE;
             else
